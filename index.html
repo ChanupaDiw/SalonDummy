@@ -12,6 +12,18 @@
         a{color:inherit}
         .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
         .mute{color:var(--mute);font-size:13px}
+        /* loading screen */
+        #ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 45%,#2a1e10 0,transparent 70%),var(--dk);transition:opacity .8s ease,visibility .8s}
+        #ld.off{opacity:0;visibility:hidden}
+        .ld-in{text-align:center;animation:ldin 1.2s ease both}
+        #ldl{font:600 clamp(38px,9vw,64px) "Playfair Display",Georgia,serif;color:#fff;letter-spacing:.01em;animation:ldbreath 3.2s ease-in-out infinite}
+        #ldl span{color:var(--acc);font-style:italic}
+        #ldl img{display:block;max-width:min(220px,60vw);max-height:120px;margin:0 auto}
+        .ld-line{width:72px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:ldline 2.4s ease-in-out infinite}
+        @keyframes ldin{from{opacity:0;transform:translateY(8px)}}
+        @keyframes ldbreath{50%{opacity:.78}}
+        @keyframes ldline{50%{width:140px;opacity:.6}}
+
 
         /* top bar + nav */
         .top{background:#000;color:#cdc3b6;font-size:12.5px;padding:8px 0}
@@ -70,18 +82,18 @@
         .mq span{margin:0 26px}.mq span:after{content:"✦";margin-left:52px;font-style:normal;font-size:14px}
         @keyframes mq{to{transform:translateX(-50%)}}
         /* hero on phones: small side-by-side buttons, compact spacing */
-@media(max-width:860px){
- .ctas{display:flex;gap:8px}
- .ctas .btn{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.05em;text-align:center;line-height:1.25}
- .ctas .btn:first-child{flex:1.4}
- .ticks{display:none}
- .hero p{font-size:15px}
- .hero h1{font-size:clamp(44px,13vw,64px);margin:16px 0 12px}
- .stats{gap:22px;margin-top:22px;padding-top:16px}
- .stats b{font-size:30px}.stats small{font-size:11px}
- .chip{display:none}
- .art{height:300px}
-}
+    @media(max-width:860px){
+    .ctas{display:flex;gap:8px}
+    .ctas .btn{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.05em;text-align:center;line-height:1.25}
+    .ctas .btn:first-child{flex:1.4}
+    .ticks{display:none}
+    .hero p{font-size:15px}
+    .hero h1{font-size:clamp(44px,13vw,64px);margin:16px 0 12px}
+    .stats{gap:22px;margin-top:22px;padding-top:16px}
+    .stats b{font-size:30px}.stats small{font-size:11px}
+    .chip{display:none}
+    .art{height:300px}
+    }
 
         /* sections */
         section{padding:88px 0}
@@ -212,6 +224,7 @@
         @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
     </style></head>
 <body>
+ <div id="ld" aria-hidden="true"><div class="ld-in"><div id="ldl">Bloom <span>&amp; Co.</span></div><div class="ld-line"></div></div></div>   
 <div class="top"><div class="wrap"><span class="hm" id="tt"></span><span><a id="tp" href="#contact"></a></span></div></div>
 <header id="hd"><div class="wrap"><nav>
     <a class="logo" href="#top" id="logo"></a>
@@ -264,6 +277,7 @@
     /* hero, hero2, hero3 = the big arch, the circle and the small card. Each can be one image, a video (.mp4/.webm), or a list of images that crossfade, e.g. hero:["img/a.jpg","img/b.jpg","img/c.jpg"] */
     /* admin = admin dashboard background. login = login screen photos (a list changes every 6 seconds). default = every other admin tab. You can also give one tab its own list: sched, appts, services, staff, hours. A plain string or list works too (same photos everywhere). */
     const IMG={
+        logo:  "img/logo.png",
         hero:  ["img/salon1.jpg","img/salon2.jpg","img/salon4.jpg"],
         hero2: "img/colour.jpg",
         hero3: "img/salon3.jpg",
@@ -488,4 +502,13 @@
     addEventListener("hashchange",route);
     renderPublic();route();
     if(remote()){sync();setInterval(()=>{if($("#md").hidden&&!(authed&&!$("#adm").hidden&&tab!="sched"))sync()},30000)}
+    /* loading screen: shows the logo, then fades out once the page and fonts are ready (never longer than 4.5 s) */
+    (function(){
+    const ld=$("#ld");if(!ld)return;
+    $("#ldl").innerHTML=IMG.logo?`<img src="${esc(IMG.logo)}" alt="${esc(CFG.name)}">`:CFG.name.replace(/(&.*)/,"<span>$1</span>");
+    const t0=performance.now();let done=false;
+    const hide=()=>{if(done)return;done=true;setTimeout(()=>{ld.classList.add("off");setTimeout(()=>ld.remove(),900)},Math.max(0,1400-(performance.now()-t0)))};
+    const ready=()=>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,3000))]);
+    if(document.readyState=="complete")ready().then(hide);else addEventListener("load",()=>ready().then(hide));
+    setTimeout(hide,4500)})();
 </script></body></html>
