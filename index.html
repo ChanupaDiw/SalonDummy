@@ -82,25 +82,25 @@
         .mq span{margin:0 26px}.mq span:after{content:"✦";margin-left:52px;font-style:normal;font-size:14px}
         @keyframes mq{to{transform:translateX(-50%)}}
         /* hero on phones: small side-by-side buttons, compact spacing */
-    @media(max-width:860px){
-    .ctas{display:flex;gap:8px}
-    .ctas .btn{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.05em;text-align:center;line-height:1.25}
-    .ctas .btn:first-child{flex:1.4}
-    .ticks{display:none}
-    .hero p{font-size:15px}
-    .hero h1{font-size:clamp(44px,13vw,64px);margin:16px 0 12px}
-    .stats{gap:22px;margin-top:22px;padding-top:16px}
-    .stats b{font-size:30px}.stats small{font-size:11px}
-    .chip{display:none}
-     .art{width:100%;max-width:520px;margin:0 auto;height:min(560px,86vw)}
-     /* header on tablets / half-width windows */
+@media(max-width:860px){
+ .ctas{display:flex;gap:8px}
+ .ctas .btn{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.05em;text-align:center;line-height:1.25}
+ .ctas .btn:first-child{flex:1.4}
+ .ticks{display:none}
+ .hero p{font-size:15px}
+ .hero h1{font-size:clamp(44px,13vw,64px);margin:16px 0 12px}
+ .stats{gap:22px;margin-top:22px;padding-top:16px}
+ .stats b{font-size:30px}.stats small{font-size:11px}
+ .art{width:100%;max-width:520px;margin:0 auto;height:auto;aspect-ratio:13/14}
+}
+
+/* header on tablets / half-width windows */
 .logo,nav .btn{white-space:nowrap}
 @media(max-width:1020px){
  nav .links{gap:16px;font-size:12.5px;letter-spacing:.03em}
  .logo{font-size:24px}
 }
 @media(max-width:860px){nav .links{gap:12px}.logo{font-size:22px}}
-    }
 
         /* sections */
         section{padding:88px 0}
