@@ -40,7 +40,7 @@
         /* hero */
         .hero{background:radial-gradient(900px 500px at 78% 40%,#3a2a14 0,transparent 70%),var(--dk);color:#fff}
         .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:50px;padding-bottom:64px;min-height:80vh}
-       @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
+        @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
         .tag{display:inline-block;font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:7px 16px;border:1px solid var(--acc);color:var(--acc)}
         .hero h1{font-size:clamp(42px,6.6vw,84px);line-height:1.02;margin:22px 0 18px}
         .hero h1 em{color:var(--acc);font-style:italic;display:inline-block;transition:opacity .35s,transform .35s}
@@ -69,7 +69,19 @@
         .mq div{display:inline-block;animation:mq 34s linear infinite;font:italic 500 26px "Playfair Display",serif}
         .mq span{margin:0 26px}.mq span:after{content:"✦";margin-left:52px;font-style:normal;font-size:14px}
         @keyframes mq{to{transform:translateX(-50%)}}
-       
+        /* hero on phones: small side-by-side buttons, compact spacing */
+@media(max-width:860px){
+ .ctas{display:flex;gap:8px}
+ .ctas .btn{flex:1;padding:10px 8px;font-size:11px;letter-spacing:.05em;text-align:center;line-height:1.25}
+ .ctas .btn:first-child{flex:1.4}
+ .ticks{display:none}
+ .hero p{font-size:15px}
+ .hero h1{font-size:clamp(44px,13vw,64px);margin:16px 0 12px}
+ .stats{gap:22px;margin-top:22px;padding-top:16px}
+ .stats b{font-size:30px}.stats small{font-size:11px}
+ .chip{display:none}
+ .art{height:300px}
+}
 
         /* sections */
         section{padding:88px 0}
@@ -212,7 +224,7 @@
             <h1>Your next favourite <em id="sw">haircut</em> starts here.</h1>
             <p>Relaxed, expert care for everyone. See live availability and book your slot in seconds.</p>
             <ul class="ticks"><li>Expert, friendly stylists</li><li>Live online booking</li><li>Premium professional products</li></ul>
-            <div class="ctas"></div><a class="btn" href="#book">Check live availability</a> <a class="btn ghost" href="#services">Our services</a></div>
+            <div class="ctas"><a class="btn" href="#book">Check live availability</a> <a class="btn ghost" href="#services">Our services</a></div>
             <div class="stats"><div><b data-n="12">0</b><small>Years of craft</small></div><div><b data-n="5000">0</b><small>Happy clients</small></div><div><b data-n="25">0</b><small>Treatments</small></div></div></div>
         <div class="art" aria-hidden="true"><div class="a a1" id="hi"></div><div class="a a2" id="hi2"></div><div class="a a3" id="hi3"></div><span class="chip c1"><i class="dot"></i>Live availability</span><span class="chip c2">Women · Men · Colour · Skin</span></div>
     </div></div>
